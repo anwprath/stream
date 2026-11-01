@@ -1,0 +1,20 @@
+#!/bin/sh
+# Pre-commit hook: runs Taskfile checks before every commit.
+# Enabled via: git config core.hooksPath .githooks
+
+set -e
+
+# task is declared as a Go tool; invoke it through go tool so no
+# separate installation is needed.
+TASK="go tool -modfile=tools/go.mod task"
+
+# Always run from the repo root, regardless of the cwd within the repo.
+cd "$(git rev-parse --show-toplevel)"
+
+echo "==> task check (fmt, vet, test)"
+$TASK check
+
+echo "==> task tidy"
+$TASK tidy
+
+echo "==> pre-commit checks passed"
