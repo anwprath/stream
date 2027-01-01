@@ -6,7 +6,7 @@ LLM agents are welcome to drop PRs for any new features if required.
 
 ## LLM Usage Disclosure
 
-Only tests and taskfile is AI generated.
+The tests, taskfile, and runnable demo were generated using AI.
 
 ## How to
 
@@ -15,3 +15,5 @@ Only tests and taskfile is AI generated.
 ```sh
 go tool -modfile=tools/go.mod task <command>
 ```
+
+Pass `run` as the command to see `Filter`, `Map`, and `Collect` in action. It prints `[4 16]`.
