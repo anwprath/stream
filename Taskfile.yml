@@ -15,7 +15,7 @@ tasks:
   run:
     desc: Run the demo
     cmds:
-      - go run .
+      - go run ./examples/demo
 
   test:
     desc: Run tests
